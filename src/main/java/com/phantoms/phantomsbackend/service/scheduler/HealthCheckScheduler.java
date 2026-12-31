@@ -66,9 +66,11 @@ public class HealthCheckScheduler {
             String redisStatus = (String) healthResponse.get("redis");
             String redisDetails = new ObjectMapper().writeValueAsString(healthResponse.get("redisError"));
 
-            // LeanCloud 状态
-            String leancloudStatus = (String) healthResponse.get("leancloud");
-            String leancloudDetails = new ObjectMapper().writeValueAsString(healthResponse.get("leancloudError"));
+            // [DEPRECATED] LeanCloud 状态检查已停用
+//            String leancloudStatus = (String) healthResponse.get("leancloud");
+//            String leancloudDetails = new ObjectMapper().writeValueAsString(healthResponse.get("leancloudError"));
+            String leancloudStatus = "DEPRECATED";
+            String leancloudDetails = "LeanCloud service has been deprecated";
 
             // 系统信息
             String systemDetails = new ObjectMapper().writeValueAsString(healthResponse.get("system"));

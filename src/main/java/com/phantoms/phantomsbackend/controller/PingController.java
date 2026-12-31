@@ -30,7 +30,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
 
-import com.phantoms.phantomsbackend.common.utils.LeanCloudUtils;
+// [DEPRECATED] LeanCloudUtils 引用已停用
+//import com.phantoms.phantomsbackend.common.utils.LeanCloudUtils;
 
 @RestController
 @Tag(name = "Ping Controller", description = "Provides health check and ping endpoints")
@@ -94,7 +95,7 @@ public class PingController {
     }
 
     @GetMapping("/health")
-    @Operation(summary = "Health Check endpoint", description = "Returns the health status of the application, including database, Redis, and LeanCloud status.",
+    @Operation(summary = "Health Check endpoint", description = "Returns the health status of the application, including database and Redis status. (LeanCloud check has been deprecated)",
             responses = {
                     @ApiResponse(responseCode = "200", description = "Health status",
                             content = @Content(schema = @Schema(implementation = Map.class)))
@@ -120,18 +121,18 @@ public class PingController {
         }
         healthResponse.put("redis", isRedisConnected ? "UP" : "DOWN");
 
-        // LeanCloud 状态
-        boolean isLeanCloudConnected = false;
-        try {
-            Map<String, Object> testData = new HashMap<>();
-            testData.put("timestamp", LocalDateTime.now().toString());
-            testData.put("healthCheck", "ping");
-            isLeanCloudConnected = LeanCloudUtils.createObject("ConnectionTest", testData, "default");
-        } catch (Exception e) {
-            healthResponse.put("leancloudError", e.getMessage());
-            e.printStackTrace();
-        }
-        healthResponse.put("leancloud", isLeanCloudConnected ? "UP" : "DOWN");
+        // [DEPRECATED] LeanCloud 状态检查已停用
+//        boolean isLeanCloudConnected = false;
+//        try {
+//            Map<String, Object> testData = new HashMap<>();
+//            testData.put("timestamp", LocalDateTime.now().toString());
+//            testData.put("healthCheck", "ping");
+//            isLeanCloudConnected = LeanCloudUtils.createObject("ConnectionTest", testData, "default");
+//        } catch (Exception e) {
+//            healthResponse.put("leancloudError", e.getMessage());
+//            e.printStackTrace();
+//        }
+//        healthResponse.put("leancloud", isLeanCloudConnected ? "UP" : "DOWN");
 
         // 系统信息
         healthResponse.put("system", getSystemDetails());

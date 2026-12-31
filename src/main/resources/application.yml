@@ -197,11 +197,12 @@ napcat:
 xivapi:
   base-url: "https://v2.xivapi.com/api"
 
-leancloud:
-  app-id: ${LEANCLOUD_APP_ID:4NeSS81j4KK0uyYULpfk52yh-gzGzoHsz}
-  app-key: ${LEANCLOUD_APP_KEY}
-  server-url: ${LEANCLOUD_SERVER_URL:https://4ness81j.lc-cn-n1-shared.com}
-  log-level: "DEBUG"
+# [DEPRECATED] LeanCloud 配置已停用
+#leancloud:
+#  app-id: ${LEANCLOUD_APP_ID:4NeSS81j4KK0uyYULpfk52yh-gzGzoHsz}
+#  app-key: ${LEANCLOUD_APP_KEY}
+#  server-url: ${LEANCLOUD_SERVER_URL:https://4ness81j.lc-cn-n1-shared.com}
+#  log-level: "DEBUG"
 
 d1:
   api-url: https://api.cloudflare.com
